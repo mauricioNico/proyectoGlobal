@@ -1,0 +1,32 @@
+Una persona tiene una cuenta bancaria
+
+CuentaBancaria:
+atributos
+numero
+tipo
+saldo
+
+transferir_dinero
+pagar
+extraer_dinero
+ingresar_dinero
+
+Persona:
+nombre
+dni
+edad
+…
+
+relación uno a uno
+Persona tiene un DNI
+
+Una universidad tiene alumnos
+
+relación de uno a muchos. (colecciones de objetos)
+
+ARRAY LIST
+puede crecer automáticamente a medida que voy agregando nuevos elementos.
+se adapta a que uno modifique su estructura
+
+
+

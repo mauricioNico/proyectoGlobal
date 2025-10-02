@@ -10,6 +10,8 @@ import entidades.Director;
 import entidades.Dni;
 import entidades.Persona;
 import entidades.Profesor;
+import estructuras.*;
+// import estructuras.Secuencia; // Comentado porque no se encuentra la clase Secuencia
 
 /**
  * Esta clase es la ejecutable y permite cargar usuarios en una lista
@@ -29,6 +31,7 @@ public class App {
                     break;
                 } catch (NumberFormatException e) {
                     System.out.println("Entrada inválida. Por favor, ingrese un número válido...");
+           
                 }
             }
             personas = new Persona[cantidad];
@@ -193,13 +196,106 @@ public class App {
                 personas[pos] = p;
             }
 
-            for (Persona persona : personas) {
+     /*       for (Persona persona : personas) {
+                System.out.println(persona);
+                System.out.println(persona.mostrarTipoPersona());
+            } */
+//Repaso de como ordenar... como ordenaría por otra cosa?
+//se crea una rutina para transformar una secuencia en Array y ordenarla por apellido            
+
+Secuencia<Persona> secuencia = new Secuencia<>();
+for (entidades.Persona p : personas) secuencia.agregar(p);
+secuencia.mostrar();
+/*Persona[] arrSeq = copiarAArray(secuencia);
+ordenarBurbujaPorApellido(arrSeq);
+secuencia.mostrar();*/
+
+    /*
+     * Introducir las personas en una cola:
+     * Introducir las personas en una pila:
+     * Introducir personas en una lista
+     */
+Cola<Persona> colaPersonas = new Cola<>();
+for (Persona p : personas) colaPersonas.enqueue(p);
+System.out.println("---- Personas en la Cola ----");
+colaPersonas.mostrar();         
+  
+Pila<Persona> pilaPersonas = new Pila<>();
+for (Persona p : personas) pilaPersonas.push(p);
+System.out.println("---- Personas en la Pila ----");    
+pilaPersonas.mostrar();
+
+ListaSimple<Persona> listaPersonas = new ListaSimple<>();
+for (Persona p : personas) listaPersonas.insertarAlFinal(p);
+System.out.println("---- Personas en la Lista Simple ----");    
+listaPersonas.mostrar();
+
+    //  ordenarBurbujaPorApellido(personas);
+    ordenarBurbujaPorEdad(personas);
+System.out.println("--- Lista Ordenada por edad ---");
+  for (Persona persona : personas) {
                 System.out.println(persona);
                 System.out.println(persona.mostrarTipoPersona());
             }
-
         }
+
+
+
     }
+
+    /**
+     * 
+     */
+         // Método para copiar una Secuencia<Persona> a un array de Persona
+                    private static Persona[] copiarAArray(Secuencia<Persona> secuencia) {
+                        Persona[] array = new Persona[secuencia.size()];
+                        for (int i = 0; i < secuencia.size(); i++) {
+                            array[i] = secuencia.obtener(i);
+                        }
+                        return array;
+                    }
+
+
+private static void ordenarBurbujaPorApellido(Persona[] personas) {
+    int n = personas.length;
+    boolean huboIntercambio;
+    do {
+        huboIntercambio = false;
+        for (int i = 0; i < n - 1; i++) {
+            String a1 = personas[i].getApellido();
+            String a2 = personas[i+1].getApellido();
+            if (a1.compareToIgnoreCase(a2) > 0) {
+                entidades.Persona aux = personas[i];
+                personas[i] = personas[i+1];
+                personas[i+1] = aux;
+                huboIntercambio = true;
+            }
+        }
+        n--; // el mayor "flota" al final en cada pasada
+    } while (huboIntercambio);
+}
+
+private static void ordenarBurbujaPorEdad(Persona[] personas) {
+    int n = personas.length;
+    boolean huboIntercambio;
+    do {
+        huboIntercambio = false;
+        for (int i = 0; i < n - 1; i++) {
+            int a1 = personas[i].getEdad();
+            int a2 = personas[i+1].getEdad();
+            if (a1 > a2) {
+                entidades.Persona aux = personas[i];
+                personas[i] = personas[i+1];
+                personas[i+1] = aux;
+                huboIntercambio = true;
+            }
+        }
+        n--; // el mayor "flota" al final en cada pasada
+    } while (huboIntercambio);
+}
+
+
+
 
     /*
 

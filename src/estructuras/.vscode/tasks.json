@@ -1,0 +1,13 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Compilar y ejecutar App.java",
+			"type": "shell",
+			"command": "javac -d . App.java Pila.java && java universitas.estructuras.App",
+			"args": [],
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
